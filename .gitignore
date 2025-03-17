@@ -1,0 +1,64 @@
+# Ignore node modules and build artifacts
+node_modules/
+.next/
+dist/
+.cache/
+
+# Ignore environment files and secrets
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# Ignore log files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Ignore Docker-related files
+docker-compose.override.yml
+docker-compose.dev.yml
+docker-compose.prod.yml
+docker-compose.test.yml
+*.pid
+.dockerignore
+
+# Ignore local database storage
+data/mysql/
+data/postgres/
+data/minio/
+data/redis/
+data/grafana/
+data/loki/
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore Terraform or cloud provider-specific files (if used in the future)
+.terraform/
+terraform.tfstate
+terraform.tfstate.backup
+
+# Ignore Nginx logs
+logs/nginx/
+
+# Ignore Promtail logs
+logs/promtail/
+
+# Ignore Loki logs
+logs/loki/
+
+# Ignore compiled TypeScript files (if applicable)
+*.tsbuildinfo
+
+backup/
+tree.txt
+*.sh

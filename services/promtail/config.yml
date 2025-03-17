@@ -1,0 +1,71 @@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: "http://loki:3100/loki/api/v1/push"
+
+scrape_configs:
+  - job_name: "nginx_logs"
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: "nginx"
+          site: "default"
+          __path__: "/var/log/nginx/default_access.log"
+
+      - targets:
+          - localhost
+        labels:
+          job: "nginx"
+          site: "hacia_net"
+          __path__: "/var/log/nginx/hacia_net_access.log"
+
+  - job_name: "redis_logs"
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: "redis"
+          __path__: "/var/log/redis/redis-server.log"
+
+  - job_name: "mysql_logs"
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: "mysql"
+          __path__: "/var/log/mysql/query.log"
+
+  - job_name: "postgres_logs"
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: "postgres"
+          __path__: "/var/log/postgres/query.log"
+
+  - job_name: "minio_logs"
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: "minio"
+          __path__: "/var/log/minio/minio.log"
+
+  - job_name: "grafana_logs"
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: "grafana"
+          __path__: "/var/log/grafana/grafana.log"
+
+pipeline_stages:
+  - json:
+      expressions:
+        request_id: "X-Request-ID"  # Extract request ID for tracing
