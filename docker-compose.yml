@@ -94,8 +94,8 @@ services:
     restart: always
     user: "1001:1001"
     volumes:
-      - infra-core_loki_data:/var/lib/loki
-      - infra-core_loki_logs:/var/log/loki
+      - loki_data:/var/lib/loki
+      - loki_logs:/var/log/loki
       - ./services/loki/config.yml:/etc/loki/config.yml:ro
       - ./services/loki/runtime-config.yml:/etc/loki/runtime-config.yml:ro
     networks:
