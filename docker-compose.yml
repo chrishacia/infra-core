@@ -1,3 +1,5 @@
+#May Need to run `chmod +x services/loki/entrypoint.sh` in the command line to make the entrypoint script executable.
+
 services:
   nginx:
     image: nginx:${NGINX_VERSION}
@@ -71,21 +73,35 @@ services:
     networks:
       - backend
 
+  # loki:
+  #   image: grafana/loki:${LOKI_VERSION}
+  #   container_name: loki
+  #   restart: always
+  #   user: "1001:1001"
+  #   volumes:
+  #     - ./services/loki/loki_data:/var/lib/loki
+  #     - ./services/loki/loki_logs:/var/log/loki
+  #     - ./services/loki/config.yml:/etc/loki/config.yml:ro
+  #     - ./services/loki/runtime-config.yml:/etc/loki/runtime-config.yml:ro
+  #   networks:
+  #     - backend
+  #   ports:
+  #     - "${LOKI_PORT}:3100"
+
   loki:
     image: grafana/loki:${LOKI_VERSION}
     container_name: loki
     restart: always
-    user: "10001:10001"  # Explicitly set Loki to run as user 10001
+    user: "1001:1001"
     volumes:
-      - loki_data:/var/lib/loki
-      - loki_logs:/var/log/loki
-      - ./services/loki/config.yml:/etc/loki/config.yml
-    command: ["/bin/sh", "-c", "mkdir -p /var/lib/loki/chunks && /usr/bin/loki -config.file=/etc/loki/config.yml"]
+      - infra-core_loki_data:/var/lib/loki
+      - infra-core_loki_logs:/var/log/loki
+      - ./services/loki/config.yml:/etc/loki/config.yml:ro
+      - ./services/loki/runtime-config.yml:/etc/loki/runtime-config.yml:ro
     networks:
       - backend
     ports:
       - "${LOKI_PORT}:3100"
-
 
   promtail:
     image: grafana/promtail:${PROMTAIL_VERSION}
@@ -126,11 +142,8 @@ volumes:
   minio_logs:
   loki_data:
     driver: local
-    driver_opts:
-      type: none
-      device: /var/lib/docker/volumes/infra-core_loki_data/_data
-      o: bind,user=10001,gid=10001
   loki_logs:
+    driver: local
   promtail_logs:
   grafana_data:
   grafana_logs:

@@ -61,4 +61,4 @@ logs/loki/
 
 backup/
 tree.txt
-*.sh
+/*.sh
